@@ -5,7 +5,7 @@ namespace Soukicz\TestMailgun;
 use GuzzleHttp\Psr7\Request;
 use Soukicz\Mailgun\Factory;
 
-class FactoryTest extends \PHPUnit_Framework_TestCase {
+class FactoryTest extends \PHPUnit\Framework\TestCase {
     function testPlainMessage() {
         $factory = new Factory('key');
 
