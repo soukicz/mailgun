@@ -3,7 +3,7 @@ namespace Soukicz\TestMailgun;
 
 use Soukicz\Mailgun\Decoder;
 
-class DecoderTest extends \PHPUnit_Framework_TestCase {
+class DecoderTest extends \PHPUnit\Framework\TestCase {
     function testSimple() {
         $address = Decoder::getAddress('Adam Novak <adam@novak.cz>');
         $this->assertEquals('adam@novak.cz', $address->getEmail());

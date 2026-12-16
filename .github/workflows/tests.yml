@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5']
+        # lowest: psr/http-message 1.x, highest: 2.x
+        dependencies: ['lowest', 'highest']
+    name: PHP ${{ matrix.php }}, ${{ matrix.dependencies }} dependencies
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: imap, iconv
+          coverage: none
+      - uses: ramsey/composer-install@v3
+        with:
+          dependency-versions: ${{ matrix.dependencies }}
+      - name: Installed psr/http-message
+        run: composer show psr/http-message | grep -E '^versions'
+      - run: vendor/bin/phpunit
